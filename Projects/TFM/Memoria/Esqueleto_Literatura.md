@@ -34,7 +34,7 @@ Guía para redactar el capítulo de *Literatura* (`\ref{chap:lit}`) de [[tfm.tex
 - Organizar por cómo cada familia se enfrenta al coste de estimar σ(S):
 	- Reducir evaluaciones: [[CELF]] (`leskovec2007cost`), [[CELF++]] (`goyal2011celf++`), `mirzasoleiman2015lazier`.
 	- Sustituir la simulación por muestreo con garantías: TIM/IMM (`tang2014influence`, `tang2015influence`).
-	- Sustituir la simulación por reglas: degree discount (`chen2009efficient`), PMIA ([[chen_2010_scalable]], **falta en el .bib**), centralidad.
+	- Sustituir la simulación por reglas: degree discount (`chen2009efficient`), PMIA (`chen2010scalable`), centralidad.
 	- Metaheurísticas: GRASP (`LozanoOsorio2021`, `lozano2024efficient`) frente a PSO.
 	- Paralelismo: `minutoli2019fast`, `wang2024fast`. Conecta con la tarea de paralelizar Monte Carlo.
 - **Puente →** Todas estas familias tratan el grafo como un todo. Una línea distinta aprovecha que la influencia se propaga mejor dentro de grupos densos.
@@ -75,4 +75,5 @@ Guía para redactar el capítulo de *Literatura* (`\ref{chap:lit}`) de [[tfm.tex
 - [x] `keskin2018influence`, `guney2019efficient`: ILP para IM (leídos y contrastados). `baghbani2019integer` descartado: redundante con Güney y con resultados más débiles.
 - [x] `wu2018two` (Wu & Küçükyavuz, 2018): leído e integrado en la sección de programación matemática (generación diferida de restricciones).
 - [ ] `chen2014cim`, `kazemzadeh2022influence`: comunidades.
-- [ ] `chen2010scalable`: PMIA.
+- [x] `chen2010scalable`: PMIA (PDF: informe técnico MSR-TR-2010-2). Citado en 2.1 (#P-dureza de σ(S) en IC); pendiente usarlo en 2.2 para PMIA.
+- [x] `granovetter1978threshold`: añadido para el origen del modelo LT (2.1).

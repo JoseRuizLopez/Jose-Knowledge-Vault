@@ -643,8 +643,9 @@ Los apéndices incluyen material complementario.
 % sección~\ref{subsec:problema_im}; aquí se amplía.
 % ---------------------------------------------------------------------------------------------
 
-% TODO: párrafo introductorio del capítulo (2--3 frases) que anuncie el recorrido:
-%   difusión -> algoritmos -> comunidades -> programación matemática -> posicionamiento.
+Este capítulo revisa los trabajos sobre maximización de la influencia que sirven de contexto a este trabajo, en un recorrido que va de lo general a lo particular.
+Empieza por los modelos de difusión, que definen la función que se quiere maximizar, sigue con las principales familias de algoritmos y con los enfoques que aprovechan la estructura de comunidades de la red, y llega a las formulaciones de programación matemática, entre las que se encuentra DCIIM.
+La última sección resume este recorrido y sitúa el trabajo dentro de él.
 
 % Sección contenedora de la plantilla, comentada por ahora: con una sola sección no tiene sentido.
 % Pendiente de comentar con los tutores (opciones: separar CMSA en su propia sección o añadir Fundamentos).
@@ -652,19 +653,34 @@ Los apéndices incluyen material complementario.
 
 \section{Modelos de difusión} \label{sec:lit_difusion}
 
-% TODO:
-%   - IC (solo recordarlo, ya está en la sec. 1.2; la formalización va en el cap. 3) y LT, un párrafo cada uno.
-%   - Por qué se usa IC: es el modelo de DCIIM y de los métodos de comparación.
-%   - Refs: kempe2003maximizing, banerjee2020survey (opcional: Granovetter 1978 para LT).
-%   - PUENTE: con ambos modelos sigma(S) solo se puede estimar por simulación, y eso marca el diseño
-%     de los algoritmos de la sección siguiente.
+La sección~\ref{subsec:problema_im} presentó el Modelo de Cascada Independiente, en el que cada nodo recién activado dispone de una única oportunidad para activar a cada vecino inactivo, con probabilidad $p_{uv}$.
+En este modelo cada arista actúa por separado: que un nodo se active depende de que alguno de sus vecinos activos tenga éxito, no de cuántos lo estén a la vez.
+Kempe et al. \cite{kempe2003maximizing} mostraron que el proceso admite una descripción equivalente.
+Antes de la difusión se lanza una moneda por cada arista, que queda viva con probabilidad $p_{uv}$, y los nodos activados al final son exactamente los alcanzables desde $S$ a través de aristas vivas.
+Cada resultado de los lanzamientos define un grafo determinista, que se denomina realización, y $\sigma(S)$ es el número medio de nodos alcanzables desde $S$, ponderado por la probabilidad de cada realización.
+
+El Modelo de Umbral Lineal (LT, por sus siglas en inglés) recoge el comportamiento opuesto, en el que un nodo adopta una idea por la presión conjunta de sus vecinos.
+Procede de los modelos de umbral de Granovetter \cite{granovetter1978threshold}, y Kempe et al. lo formulan del siguiente modo.
+Cada arista $(u,v)$ tiene un peso $b_{uv}$, de forma que los pesos de las aristas que llegan a un nodo suman como mucho uno, y cada nodo $v$ elige al azar un umbral $\theta_v$ con distribución uniforme en $[0,1]$.
+Un nodo inactivo se activa cuando la suma de los pesos de sus vecinos activos alcanza su umbral.
+La aleatoriedad está ahora en los umbrales y no en las aristas, pero Kempe et al. demuestran que LT también equivale a un proceso sobre aristas vivas, en el que cada nodo conserva como mucho una de sus aristas de entrada, y que $\sigma(S)$ vuelve a ser monótona y submodular, por lo que la garantía del algoritmo voraz se mantiene.
+La revisión de Banerjee et al. \cite{banerjee2020survey} recoge otros modelos, como variantes de IC que fijan las probabilidades a partir del grado de los nodos o de un conjunto pequeño de valores, y modelos de umbral deterministas.
+
+Este trabajo utiliza el modelo IC.
+Es el modelo bajo el que Ben Hassine evalúa DCIIM \cite{motaz}, con la misma probabilidad de propagación en todas las aristas, y el de la mayoría de los algoritmos que se revisan en la sección siguiente, de modo que permite comparar los resultados con los de la literatura.
+
+Calcular $\sigma(S)$ de forma exacta, sin embargo, no es viable en redes de cierto tamaño: en IC, por ejemplo, el número de realizaciones posibles es $2^{|E|}$.
+Kempe et al. dejaron abierta la cuestión de si existe un método eficiente para calcularla, y Chen et al. \cite{chen2010scalable} la cerraron para el modelo IC: demostraron que el cálculo es \#P-duro mediante una reducción desde el problema de contar los subgrafos en los que dos nodos dados están conectados.
+% Opcional: Chen, Yuan y Zhang (ICDM 2010) prueban lo mismo para LT.
+En la práctica, $\sigma(S)$ se estima mediante simulación, y cada estimación requiere repetir el proceso de difusión muchas veces.
+La forma en que cada algoritmo reduce, abarata o sustituye estas simulaciones es lo que distingue a las familias de la sección siguiente.
 
 \section{Algoritmos de maximización de la influencia} \label{sec:lit_algoritmos}
 
 % TODO: organizar por cómo cada familia afronta el coste de estimar sigma(S):
 %   - Reducir evaluaciones: leskovec2007cost, goyal2011celf++, mirzasoleiman2015lazier.
 %   - Muestreo con garantías: tang2014influence, tang2015influence.
-%   - Reglas en lugar de simulación: chen2009efficient, PMIA (chen2010, falta en el .bib), centralidad.
+%   - Reglas en lugar de simulación: chen2009efficient, PMIA (chen2010scalable), centralidad.
 %   - Metaheurísticas: LozanoOsorio2021, lozano2024efficient (GRASP frente a PSO).
 %   - Paralelismo: minutoli2019fast, wang2024fast.
 %   - PUENTE: todas tratan el grafo como un todo; otra línea aprovecha que la influencia se propaga
