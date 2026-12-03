@@ -700,14 +700,49 @@ La forma en que cada algoritmo reduce, abarata o sustituye estas simulaciones es
 
 \section{Algoritmos de maximización de la influencia} \label{sec:lit_algoritmos}
 
-% TODO: organizar por cómo cada familia afronta el coste de estimar sigma(S):
-%   - Reducir evaluaciones: leskovec2007cost, goyal2011celf++, mirzasoleiman2015lazier.
-%   - Muestreo con garantías: tang2014influence, tang2015influence.
-%   - Reglas en lugar de simulación: chen2009efficient, PMIA (chen2010scalable), centralidad.
-%   - Metaheurísticas: LozanoOsorio2021, lozano2024efficient (GRASP frente a PSO).
-%   - Paralelismo: minutoli2019fast, wang2024fast.
-%   - PUENTE: todas tratan el grafo como un todo; otra línea aprovecha que la influencia se propaga
-%     mejor dentro de grupos densos.
+El punto de partida de casi todos los algoritmos es el voraz de Kempe et al. \cite{kempe2003maximizing}, que en cada una de las $k$ iteraciones estima por simulación la ganancia marginal de todos los nodos candidatos.
+La primera familia de mejoras conserva este esquema y reduce el número de estimaciones.
+\ac{CELF} \cite{leskovec2007cost} parte de que, por la submodularidad, la ganancia marginal de un nodo solo puede disminuir a medida que crece $S$, de modo que la ganancia calculada en una iteración anterior es una cota superior de la actual.
+Los candidatos se mantienen ordenados por esa cota y solo se recalcula la ganancia del primero; si sigue siendo el mejor, se añade a $S$ sin evaluar el resto.
+Con esta evaluación perezosa, los autores obtienen aceleraciones de hasta 700 veces sin perder la garantía de aproximación.
+\acs{CELF}++ \cite{goyal2011celf++} guarda además, para cada nodo, su ganancia respecto al mejor candidato de la iteración en curso, lo que evita recalcularla si ese candidato resulta elegido, y reduce las evaluaciones entre un 35 y un 55\% respecto a \ac{CELF} \cite{banerjee2020survey}.
+Mirzasoleiman et al. \cite{mirzasoleiman2015lazier} renuncian a examinar todos los candidatos y evalúan en cada iteración solo una muestra aleatoria de ellos, a cambio de una garantía algo menor, de $(1 - 1/e - \varepsilon)$ en esperanza.
+
+Estas mejoras abaratan el algoritmo voraz, pero no cambian su dependencia de la simulación.
+Chen et al. \cite{chen2010scalable} lo cuantifican: incluso con las optimizaciones de \ac{CELF} y las de su trabajo anterior \cite{chen2009efficient}, elegir 50 semillas en una red de colaboraciones científicas de 15\,000 nodos y 31\,000 aristas lleva horas, y en grafos de más de 500\,000 aristas el algoritmo deja de ser viable.
+A partir de este límite la literatura se divide en dos direcciones: sustituir la simulación por un muestreo que conserve las garantías o sustituirla por reglas que la aproximen.
+
+La primera dirección la representan \ac{TIM} \cite{tang2014influence} e \ac{IMM} \cite{tang2015influence}, que cambian lo que se muestrea.
+En lugar de simular la difusión hacia delante desde cada candidato, eligen un nodo al azar y recorren la red en sentido inverso sobre una realización aleatoria, de modo que obtienen el conjunto de nodos que lo habrían activado; la probabilidad de que un conjunto $S$ intersecte uno de estos conjuntos es proporcional a $\sigma(S)$.
+Con un número suficiente de ellos, la selección de semillas se reduce a un problema de cobertura máxima, que el algoritmo voraz resuelve con una aproximación de $(1 - 1/e - \varepsilon)$ con probabilidad al menos $1 - n^{-\ell}$, en un tiempo esperado de $O((k + \ell)(n + m) \log n / \varepsilon^2)$.
+\ac{TIM} calcula primero una cota inferior de la influencia óptima para fijar cuántos conjuntos necesita, e \ac{IMM} reutiliza los conjuntos generados en esa fase, lo que reduce el tiempo en la práctica aunque la complejidad sea la misma.
+La revisión de Banerjee et al. \cite{banerjee2020survey} considera a \ac{IMM} el algoritmo más rápido entre los diseñados específicamente para este problema.
+Conviene retener que, también aquí, elegir semillas acaba siendo un problema de cobertura, una idea que reaparece en las formulaciones de la sección~\ref{sec:lit_ilp}.
+
+La segunda dirección renuncia a las garantías sobre $\sigma(S)$ a cambio de velocidad.
+Las heurísticas más simples ordenan los nodos por una medida de centralidad, como el grado o PageRank, y eligen los $k$ primeros, pero ignoran que dos nodos centrales y vecinos influyen en buena medida sobre los mismos nodos.
+\textit{Degree discount} \cite{chen2009efficient} corrige este efecto descontando del grado de cada nodo los vecinos que ya son semilla, con un descuento derivado del modelo \ac{IC} con la misma probabilidad en todas las aristas.
+Chen et al. \cite{chen2010scalable} generalizan la idea con el modelo \textit{Maximum Influence Arborescence} (MIA).
+Para cada par de nodos calculan el camino de máxima probabilidad de propagación, descartan los que quedan por debajo de un umbral $\theta$ y unen los restantes en árboles locales alrededor de cada nodo, de modo que la influencia solo se propaga a través de ellos.
+En este modelo la influencia es submodular y su cálculo se reduce a una recursión sobre los árboles, por lo que el algoritmo voraz vuelve a ser eficiente, aunque la garantía de $(1 - 1/e)$ se refiere ahora al modelo MIA y no al \ac{IC} original.
+Su extensión PMIA evita que la influencia de una semilla se cuente a través de otra elegida antes.
+En la red de 15\,000 nodos citada antes, PMIA obtiene una influencia prácticamente igual a la del voraz en 1 segundo, frente a las 1,3 horas de este, y en una red de dos millones de aristas termina en 3 minutos.
+El propio trabajo muestra que \textit{degree discount} es un caso particular de MIA, restringido a probabilidades uniformes y a árboles de profundidad uno, lo que sitúa a las dos heurísticas en un mismo continuo: cuanto más amplia es la región local que se considera, más se aproxima la influencia estimada a la real y más cuesta calcularla.
+
+Las metaheurísticas ocupan un lugar intermedio entre ambas direcciones.
+No ofrecen garantías de aproximación, pero exploran el espacio de soluciones de forma más amplia que una regla fija y pueden decidir cuándo merece la pena simular.
+Banerjee et al. \cite{banerjee2020survey} señalan como la mejor de su comparativa una propuesta basada en optimización por enjambre de partículas (PSO), que Lozano-Osorio et al. \cite{LozanoOsorio2021} toman como referencia para su método \ac{GRASP}.
+Su fase constructiva elige las semillas con una función voraz aleatorizada que suma el grado de salida de un nodo y el de sus vecinos, sin ninguna simulación, y la búsqueda local solo evalúa intercambios con los nodos más prometedores según el grado, lo que limita el número de estimaciones de $\sigma(S)$.
+Sobre 35 instancias construidas a partir de siete redes de SNAP de hasta 265\,214 nodos, el método obtiene la mejor solución en todas ellas y en menos tiempo que \acs{CELF}++, mientras que PSO, diseñado para redes de como mucho unos 15\,000 nodos, pierde calidad al crecer la instancia.
+Los mismos autores extienden el método a la variante del problema en la que cada nodo tiene un coste y las semillas deben respetar un presupuesto \cite{lozano2024efficient}.
+
+Ninguna de estas familias elimina por completo el coste de partida, y una forma de abordar el que queda es repartirlo entre varios procesadores.
+Minutoli et al. \cite{minutoli2019fast} y Wang et al. \cite{wang2024fast} proponen implementaciones paralelas de los algoritmos de muestreo, que permiten tratar redes de mayor tamaño en el mismo tiempo.
+El paralelismo, sin embargo, acelera un algoritmo sin cambiar lo que calcula.
+
+Todos los métodos revisados en esta sección tratan el grafo como un todo y buscan las semillas sobre la red completa, sin tener en cuenta cómo se organizan sus nodos.
+Las redes sociales reales, sin embargo, suelen estar formadas por grupos densos de nodos con pocas conexiones entre ellos, y la influencia se propaga con más facilidad dentro de estos grupos que entre ellos.
+La siguiente sección revisa los métodos que aprovechan esta estructura de comunidades.
 
 \section{Enfoques basados en comunidades} \label{sec:lit_comunidades}
 
