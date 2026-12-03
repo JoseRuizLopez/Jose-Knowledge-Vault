@@ -75,5 +75,5 @@ Guía para redactar el capítulo de *Literatura* (`\ref{chap:lit}`) de [[tfm.tex
 - [x] `keskin2018influence`, `guney2019efficient`: ILP para IM (leídos y contrastados). `baghbani2019integer` descartado: redundante con Güney y con resultados más débiles.
 - [x] `wu2018two` (Wu & Küçükyavuz, 2018): leído e integrado en la sección de programación matemática (generación diferida de restricciones).
 - [ ] `chen2014cim`, `kazemzadeh2022influence`: comunidades.
-- [x] `chen2010scalable`: PMIA (PDF: informe técnico MSR-TR-2010-2). Citado en 2.1 (#P-dureza de σ(S) en IC); pendiente usarlo en 2.2 para PMIA.
+- [x] `chen2010scalable`: PMIA (PDF: kdd10_influence.pdf). Citado en 2.1 (#P-dureza de σ(S) en IC); pendiente usarlo en 2.2 para PMIA.
 - [x] `granovetter1978threshold`: añadido para el origen del modelo LT (2.1).
