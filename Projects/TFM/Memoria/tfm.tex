@@ -566,17 +566,17 @@ La función de influencia $\sigma(S)$ es el número esperado de nodos activos al
 S^{*} = \operatorname*{arg\,max}_{S \subseteq V,\ |S| = k} \sigma(S).
 \end{equation}
 
-Kempe et al. demostraron que este problema es NP-duro bajo el modelo c{IC}.
+Kempe et al. demostraron que este problema es NP-duro bajo el modelo \ac{IC}.
 Demostraron también que $\sigma(S)$ es monótona y submodular: la ganancia que aporta un nodo al añadirlo a un conjunto es al menos igual a la que aporta al añadirlo a cualquier conjunto que contenga al primero.
 Gracias a esta propiedad, el algoritmo voraz que en cada iteración añade el nodo de mayor ganancia marginal obtiene una solución con una influencia de al menos $(1 - 1/e) \approx 63\%$ de la óptima.
 La dificultad práctica está en que $\sigma(S)$ no tiene una expresión cerrada y se estima mediante simulación Monte Carlo \cite{metropolis1949monte, kalos2008monte}, repitiendo el proceso de difusión muchas veces y promediando el número de nodos activados.
 Como el algoritmo voraz evalúa la ganancia marginal de todos los nodos candidatos en cada una de las $k$ iteraciones, el número de simulaciones que necesita lo vuelve inviable en redes de cierto tamaño.
 
 Gran parte de la investigación posterior, recogida en la revisión de Banerjee et al. \cite{banerjee2020survey}, busca reducir este coste.
-c{CELF} \cite{leskovec2007cost} y CELF++ \cite{goyal2011celf++} aprovechan la submodularidad para no reevaluar los nodos cuya ganancia marginal no puede superar a la del mejor candidato, y Mirzasoleiman et al. \cite{mirzasoleiman2015lazier} reducen las evaluaciones de cada iteración mediante muestreo aleatorio de candidatos.
+\ac{CELF} \cite{leskovec2007cost} y \acs{CELF}++ \cite{goyal2011celf++} aprovechan la submodularidad para no reevaluar los nodos cuya ganancia marginal no puede superar a la del mejor candidato, y Mirzasoleiman et al. \cite{mirzasoleiman2015lazier} reducen las evaluaciones de cada iteración mediante muestreo aleatorio de candidatos.
 Chen et al. \cite{chen2009efficient} proponen heurísticas como \textit{degree discount}, que sustituyen la simulación por reglas basadas en el grado de los nodos.
-c{TIM} \cite{tang2014influence} e c{IMM} \cite{tang2015influence} alcanzan tiempos casi lineales en el tamaño de la red con una garantía de aproximación cercana a $(1 - 1/e)$, y trabajos como \cite{minutoli2019fast, wang2024fast} proponen implementaciones paralelas de este tipo de algoritmos.
-Existen además heurísticas de centralidad, métodos que explotan la estructura de comunidades de la red y metaheurísticas como c{GRASP} \cite{resende2013grasp}, que Lozano-Osorio et al. han aplicado a este problema y a su variante con presupuesto \cite{LozanoOsorio2021, lozano2024efficient}.
+\ac{TIM} \cite{tang2014influence} e \ac{IMM} \cite{tang2015influence} alcanzan tiempos casi lineales en el tamaño de la red con una garantía de aproximación cercana a $(1 - 1/e)$, y trabajos como \cite{minutoli2019fast, wang2024fast} proponen implementaciones paralelas de este tipo de algoritmos.
+Existen además heurísticas de centralidad, métodos que explotan la estructura de comunidades de la red y metaheurísticas como \ac{GRASP} \cite{resende2013grasp}, que Lozano-Osorio et al. han aplicado a este problema y a su variante con presupuesto \cite{LozanoOsorio2021, lozano2024efficient}.
 El capítulo~\ref{chap:lit} revisa estas familias en detalle.
 
 \subsection{Una reformulación basada en clustering descriptivo} \label{subsec:dciim}
@@ -585,12 +585,12 @@ Una de las propuestas más recientes es la de Ben Hassine \cite{motaz}, que abor
 Su planteamiento transforma el dominio del problema y lo adapta a una perspectiva de clustering descriptivo: el grafo de la red social se representa como un conjunto de datos transaccional, en el que el vecindario de cada nodo forma una transacción.
 
 Sobre esta nueva representación, el autor formula un modelo de \ac{ILP} para resolver el problema de selección de nodos semilla.
-El modelo resultante se denomina c{DCIIM}, está inspirado en el clustering descriptivo y permite un solapamiento controlado entre los vecindarios seleccionados, regulado por el parámetro de \textit{overlap allowance} ($\varphi$), para evitar conflictos en la propagación.
-Si un valor de $\varphi$ hace que el c{ILP} no tenga solución factible, el método lo incrementa y vuelve a resolver el modelo hasta encontrar una.
+El modelo resultante se denomina \ac{DCIIM}, está inspirado en el clustering descriptivo y permite un solapamiento controlado entre los vecindarios seleccionados, regulado por el parámetro de \textit{overlap allowance} ($\varphi$), para evitar conflictos en la propagación.
+Si un valor de $\varphi$ hace que el \ac{ILP} no tenga solución factible, el método lo incrementa y vuelve a resolver el modelo hasta encontrar una.
 
 La reformulación resulta atractiva por dos motivos.
-El primero es que, al expresar la selección de semillas como un c{ILP}, un solver exacto devuelve la solución óptima de esa formulación, sin recurrir a aproximaciones voraces sobre $\sigma(S)$.
-El segundo es su rendimiento: en los experimentos del autor, c{DCIIM} obtiene una propagación mayor que los métodos con los que se compara, sobre todo con conjuntos de semillas pequeños y probabilidades de propagación bajas, y necesita menos tiempo de ejecución.
+El primero es que, al expresar la selección de semillas como un \ac{ILP}, un solver exacto devuelve la solución óptima de esa formulación, sin recurrir a aproximaciones voraces sobre $\sigma(S)$.
+El segundo es su rendimiento: en los experimentos del autor, \ac{DCIIM} obtiene una propagación mayor que los métodos con los que se compara, sobre todo con conjuntos de semillas pequeños y probabilidades de propagación bajas, y necesita menos tiempo de ejecución.
 En la red Email-Eu-Core, por ejemplo, calcula soluciones en segundos mientras otros métodos superan el límite de tiempo establecido.
 
 \subsection{Limitaciones de escalabilidad y motivación del trabajo} \label{subsec:motivacion}
@@ -618,18 +618,18 @@ Para evaluar su comportamiento en instancias de mayor tamaño, en este trabajo s
 % Versión anterior (propuesta de método escalable con CMSA/GRASP) en tfm_backup_2026-10-20.tex.
 % ---------------------------------------------------------------------------------------------
 
-Este trabajo se centra en la escalabilidad de la reformulación de la maximización de la influencia como un problema de clustering descriptivo propuesta por Ben Hassine \cite{motaz} (c{DCIIM}).
+Este trabajo se centra en la escalabilidad de la reformulación de la maximización de la influencia como un problema de clustering descriptivo propuesta por Ben Hassine \cite{motaz} (\ac{DCIIM}).
 Los objetivos se dividen en principales, relacionados con el análisis de esa escalabilidad y con cómo abordarla, y secundarios, relacionados con la formación adquirida durante el desarrollo del trabajo.
 
 \paragraph{Objetivos principales}
 
 \begin{enumerate}
-    \item Caracterizar empíricamente cómo crece el tiempo de ejecución de c{DCIIM} con el tamaño de la red, mediante un estudio con redes sintéticas c{LFR} de tamaño creciente y redes reales, y estudiar la influencia del número de semillas $k$, del solver c{ILP} y del parámetro de solapamiento $\varphi$.
-    \item Identificar las fases que concentran el coste computacional del método (construcción de la relación de cobertura, generación de restricciones, resolución del c{ILP} y simulación Monte Carlo) y construir un modelo de coste que permita predecir si una red es abordable con un presupuesto de tiempo dado.
+    \item Caracterizar empíricamente cómo crece el tiempo de ejecución de \ac{DCIIM} con el tamaño de la red, mediante un estudio con redes sintéticas \ac{LFR} de tamaño creciente y redes reales, y estudiar la influencia del número de semillas $k$, del solver \ac{ILP} y del parámetro de solapamiento $\varphi$.
+    \item Identificar las fases que concentran el coste computacional del método (construcción de la relación de cobertura, generación de restricciones, resolución del \ac{ILP} y simulación Monte Carlo) y construir un modelo de coste que permita predecir si una red es abordable con un presupuesto de tiempo dado.
     \item Reducir el coste de las fases que limitan la escalabilidad sin modificar la formulación del modelo, por ejemplo construyendo el modelo de forma independiente y almacenándolo en disco, paralelizando la simulación Monte Carlo o usando intérpretes y representaciones más eficientes.
     % TODO: concretar con las técnicas que finalmente se implementen (PyPy, vectorización, paralelismo...).
-    \item Explorar estrategias para reducir el tamaño del modelo que hagan viable el método en redes de mayor tamaño, como c{CMSA} \cite{blum2024cmsa}, que resuelve el c{ILP} sobre subinstancias reducidas construidas a partir de soluciones generadas de forma probabilística.
-    \item Evaluar el método resultante sobre redes reales de gran tamaño y compararlo con la versión original de c{DCIIM} y con otros métodos de la literatura, como Greedy \cite{kempe2003maximizing}, HCIM y $\alpha$-HCIM, en términos de influencia esperada $\sigma(S)$ y tiempo de ejecución.
+    \item Explorar estrategias para reducir el tamaño del modelo que hagan viable el método en redes de mayor tamaño, como \ac{CMSA} \cite{blum2024cmsa}, que resuelve el \ac{ILP} sobre subinstancias reducidas construidas a partir de soluciones generadas de forma probabilística.
+    \item Evaluar el método resultante sobre redes reales de gran tamaño y compararlo con la versión original de \ac{DCIIM} y con otros métodos de la literatura, como Greedy \cite{kempe2003maximizing}, HCIM y $\alpha$-HCIM, en términos de influencia esperada $\sigma(S)$ y tiempo de ejecución.
     % TODO: fijar los métodos de comparación, las redes y los timeouts definitivos (ILP de 3--4 h).
 \end{enumerate}
 
@@ -637,7 +637,7 @@ Los objetivos se dividen en principales, relacionados con el análisis de esa es
 
 \begin{enumerate}[resume]
     \item Profundizar en el modelado matemático de problemas de optimización combinatoria mediante programación lineal entera.
-    \item Adquirir experiencia en el uso de solvers de optimización, tanto libres (c{CBC}) como comerciales (Gurobi), y en el análisis de su rendimiento.
+    \item Adquirir experiencia en el uso de solvers de optimización libres, como \ac{CBC}, y comerciales, como Gurobi, y en el análisis de su rendimiento.
     \item Mejorar el dominio de Python para computación científica, con especial atención a la eficiencia del código: perfilado, vectorización, paralelismo y gestión de experimentos a gran escala.
     \item Aplicar una metodología experimental rigurosa al análisis de algoritmos: diseño de experimentos, medición de tiempos por fases, ajuste de modelos de coste e interpretación de resultados.
     % TODO: revisar al final y ajustar la lista.
@@ -649,10 +649,10 @@ Los objetivos se dividen en principales, relacionados con el análisis de esa es
 
 El resto del documento se organiza del siguiente modo.
 El capítulo~\ref{chap:lit} revisa la literatura sobre maximización de la influencia, con los modelos de difusión, las principales familias de algoritmos y los trabajos que relacionan el problema con la detección de comunidades y el clustering descriptivo.
-El capítulo~\ref{chap:formulacion_problema} formaliza el problema bajo el Modelo de Cascada Independiente y presenta el modelo c{ILP} de c{DCIIM} sobre el que se construye el trabajo.
+El capítulo~\ref{chap:formulacion_problema} formaliza el problema bajo el Modelo de Cascada Independiente y presenta el modelo \ac{ILP} de \ac{DCIIM} sobre el que se construye el trabajo.
 El capítulo~\ref{chap:descinf} describe las herramientas, la metodología experimental, los conjuntos de datos, la asignación de presupuesto y la arquitectura del software desarrollado.
 El capítulo~\ref{chap:descalg} detalla la propuesta algorítmica.
-El capítulo~\ref{chap:resultObtenidos} recoge los resultados del estudio de escalabilidad de c{DCIIM} y de la comparación experimental de la propuesta.
+El capítulo~\ref{chap:resultObtenidos} recoge los resultados del estudio de escalabilidad de \ac{DCIIM} y de la comparación experimental de la propuesta.
 Por último, el capítulo~\ref{chap:conclusiones} expone las conclusiones y las líneas de trabajo futuro.
 Los apéndices incluyen material complementario.
 % TODO: describir el contenido de los apéndices cuando existan.
@@ -668,7 +668,7 @@ Los apéndices incluyen material complementario.
 % ---------------------------------------------------------------------------------------------
 
 Este capítulo revisa los trabajos sobre maximización de la influencia que sirven de contexto a este trabajo, en un recorrido que va de lo general a lo particular.
-Empieza por los modelos de difusión, que definen la función que se quiere maximizar, sigue con las principales familias de algoritmos y con los enfoques que aprovechan la estructura de comunidades de la red, y llega a las formulaciones de programación matemática, entre las que se encuentra c{DCIIM}.
+Empieza por los modelos de difusión, que definen la función que se quiere maximizar, sigue con las principales familias de algoritmos y con los enfoques que aprovechan la estructura de comunidades de la red, y llega a las formulaciones de programación matemática, entre las que se encuentra \ac{DCIIM}.
 La última sección resume este recorrido y sitúa el trabajo dentro de él.
 
 % Sección contenedora de la plantilla, comentada por ahora: con una sola sección no tiene sentido.
@@ -687,14 +687,14 @@ El \ac{LT} recoge el comportamiento opuesto, en el que un nodo adopta una idea p
 Procede de los modelos de umbral de Granovetter \cite{granovetter1978threshold}, y Kempe et al. lo formulan del siguiente modo.
 Cada arista $(u,v)$ tiene un peso $b_{uv}$, de forma que los pesos de las aristas que llegan a un nodo suman como mucho uno, y cada nodo $v$ elige al azar un umbral $\theta_v$ con distribución uniforme en $[0,1]$.
 Un nodo inactivo se activa cuando la suma de los pesos de sus vecinos activos alcanza su umbral.
-La aleatoriedad está ahora en los umbrales y no en las aristas, pero Kempe et al. demuestran que c{LT} también equivale a un proceso sobre aristas vivas, en el que cada nodo conserva como mucho una de sus aristas de entrada, y que $\sigma(S)$ vuelve a ser monótona y submodular, por lo que la garantía del algoritmo voraz se mantiene.
-La revisión de Banerjee et al. \cite{banerjee2020survey} recoge otros modelos, como variantes de c{IC} que fijan las probabilidades a partir del grado de los nodos o de un conjunto pequeño de valores, y modelos de umbral deterministas.
+La aleatoriedad está ahora en los umbrales y no en las aristas, pero Kempe et al. demuestran que \ac{LT} también equivale a un proceso sobre aristas vivas, en el que cada nodo conserva como mucho una de sus aristas de entrada, y que $\sigma(S)$ vuelve a ser monótona y submodular, por lo que la garantía del algoritmo voraz se mantiene.
+La revisión de Banerjee et al. \cite{banerjee2020survey} recoge otros modelos, como variantes de \ac{IC} que fijan las probabilidades a partir del grado de los nodos o de un conjunto pequeño de valores, y modelos de umbral deterministas.
 
-Este trabajo utiliza el modelo c{IC}.
-Es el modelo bajo el que Ben Hassine evalúa c{DCIIM} \cite{motaz}, con la misma probabilidad de propagación en todas las aristas, y el de la mayoría de los algoritmos que se revisan en la sección siguiente, de modo que permite comparar los resultados con los de la literatura.
+Este trabajo utiliza el modelo \ac{IC}.
+Es el modelo bajo el que Ben Hassine evalúa \ac{DCIIM} \cite{motaz}, con la misma probabilidad de propagación en todas las aristas, y el de la mayoría de los algoritmos que se revisan en la sección siguiente, de modo que permite comparar los resultados con los de la literatura.
 
-Calcular $\sigma(S)$ de forma exacta, sin embargo, no es viable en redes de cierto tamaño: en c{IC}, por ejemplo, el número de realizaciones posibles es $2^{|E|}$.
-Kempe et al. dejaron abierta la cuestión de si existe un método eficiente para calcularla, y Chen et al. \cite{chen2010scalable} la cerraron para el modelo c{IC}: demostraron que el cálculo es \#P-duro mediante una reducción desde el problema de contar, en un grafo dirigido, los subgrafos en los que existe un camino entre dos nodos dados.
+Calcular $\sigma(S)$ de forma exacta, sin embargo, no es viable en redes de cierto tamaño: en \ac{IC}, por ejemplo, el número de realizaciones posibles es $2^{|E|}$.
+Kempe et al. dejaron abierta la cuestión de si existe un método eficiente para calcularla, y Chen et al. \cite{chen2010scalable} la cerraron para el modelo \ac{IC}: demostraron que el cálculo es \#P-duro mediante una reducción desde el problema de contar, en un grafo dirigido, los subgrafos en los que existe un camino entre dos nodos dados.
 En la práctica, $\sigma(S)$ se estima mediante simulación, y cada estimación requiere repetir el proceso de difusión muchas veces.
 La forma en que cada algoritmo reduce, abarata o sustituye estas simulaciones es lo que distingue a las familias de la sección siguiente.
 
@@ -725,8 +725,8 @@ Una alternativa es expresar la selección de semillas como un modelo de programa
 
 Varios trabajos han seguido este camino \cite{keskin2018influence, wu2018two, guney2019efficient}.
 La dificultad de partida es que $\sigma(S)$ es una esperanza sobre un proceso estocástico y no puede escribirse directamente como una función lineal de las variables de decisión.
-Keskin y Güler \cite{keskin2018influence} la eluden fijando los umbrales del modelo c{LT}, de modo que la difusión pasa a ser determinista, y la representan con una variable binaria por nodo y periodo que indica si el nodo está activo en ese instante.
-Güney \cite{guney2019efficient}, en cambio, conserva el carácter estocástico mediante una aproximación muestral: genera un conjunto de realizaciones del modelo c{IC}, cada una con los arcos que resultan activos, comparte entre todas ellas las variables de selección de semillas y maximiza el número medio de nodos activados.
+Keskin y Güler \cite{keskin2018influence} la eluden fijando los umbrales del modelo \ac{LT}, de modo que la difusión pasa a ser determinista, y la representan con una variable binaria por nodo y periodo que indica si el nodo está activo en ese instante.
+Güney \cite{guney2019efficient}, en cambio, conserva el carácter estocástico mediante una aproximación muestral: genera un conjunto de realizaciones del modelo \ac{IC}, cada una con los arcos que resultan activos, comparte entre todas ellas las variables de selección de semillas y maximiza el número medio de nodos activados.
 
 Ambas formulaciones tienen que impedir, además, que los nodos de un ciclo se activen entre sí sin que ninguna semilla los alcance.
 Keskin y Güler lo consiguen con el índice temporal: un nodo solo puede activarse en un periodo si sus vecinos activos en el periodo anterior superan su umbral.
@@ -735,38 +735,38 @@ Güney opta por precalcular, para cada nodo y cada realización, el conjunto de 
 El precio de estas formulaciones es el tamaño del modelo, que crece con el número de nodos multiplicado por el de periodos o por el de realizaciones; en la de Güney, una red de 12\,133 nodos con 100 realizaciones ya supone más de un millón de variables.
 Los experimentos de ambos trabajos reflejan esta limitación.
 Keskin y Güler conceden una hora a Gurobi, que en una red aleatoria de 1500 nodos no encuentra ninguna solución con nodos activados, y proponen en su lugar una heurística que resuelve el modelo con pocos periodos y los va aumentando de uno en uno.
-Güney llega más lejos: con 25 modelos de 100 realizaciones cada uno resuelve de forma exacta subredes de arXiv de hasta 12\,133 nodos y 50\,000 arcos, con conjuntos de semillas que superan ligeramente a los de c{CELF} \cite{leskovec2007cost} e c{IMM} \cite{tang2015influence}.
+Güney llega más lejos: con 25 modelos de 100 realizaciones cada uno resuelve de forma exacta subredes de arXiv de hasta 12\,133 nodos y 50\,000 arcos, con conjuntos de semillas que superan ligeramente a los de \ac{CELF} \cite{leskovec2007cost} e \ac{IMM} \cite{tang2015influence}.
 Para redes mayores propone resolver solo la relajación lineal y redondearla con el método \textit{pipage}, lo que garantiza una aproximación de $1-(1-1/p)^p$, donde $p$ es el tamaño del mayor de esos conjuntos de nodos.
 
 Wu y Küçükyavuz \cite{wu2018two}, a quienes el propio Güney señala como el estado del arte, abordan el tamaño del modelo de otra manera: en lugar de escribir de antemano todas las restricciones, resuelven el problema muestreado mediante generación diferida de restricciones.
 Su problema maestro contiene solo las variables de selección de semillas y una variable por realización que acota el número de nodos alcanzados en ella, y en cada iteración añade los cortes que viola la solución actual, construidos a partir de la submodularidad de $\sigma(S)$.
-Con este esquema, y tanto para el modelo c{IC} como para el c{LT}, demuestran la optimalidad del problema muestreado (con una tolerancia del 1\%) con hasta 500 realizaciones en redes de hasta 36\,692 nodos, y en las redes de más de 10\,000 nodos lo hacen en menos tiempo que el algoritmo voraz de Kempe et al. \cite{kempe2003maximizing}.
+Con este esquema, y tanto para el modelo \ac{IC} como para el \ac{LT}, demuestran la optimalidad del problema muestreado (con una tolerancia del 1\%) con hasta 500 realizaciones en redes de hasta 36\,692 nodos, y en las redes de más de 10\,000 nodos lo hacen en menos tiempo que el algoritmo voraz de Kempe et al. \cite{kempe2003maximizing}.
 La contrapartida es que solo lo comprueban para entre 2 y 5 semillas y que el tiempo crece de forma no lineal con $k$: con $k = 30$ y una hora de límite, en una red de 10\,876 nodos se detienen a un 3,7\% del óptimo.
 
-c{DCIIM} \cite{motaz} sigue un camino distinto: en lugar de reducir un modelo construido sobre realizaciones de la difusión, cambia la representación.
+\ac{DCIIM} \cite{motaz} sigue un camino distinto: en lugar de reducir un modelo construido sobre realizaciones de la difusión, cambia la representación.
 El método procede del clustering conceptual basado en minería de patrones \cite{hassine2024conceptual}, en el que un clustering se construye seleccionando patrones que cubren las transacciones de un conjunto de datos.
 Ben Hassine traslada esta idea al grafo: cada nodo junto con su vecindario forma una transacción, cada nodo candidato es un patrón, y elegir $k$ semillas equivale a elegir $k$ patrones que cubran el mayor número posible de transacciones, con un solapamiento entre ellas acotado por el parámetro $\varphi$.
 Como la cobertura es una propiedad estructural del grafo, el modelo no necesita realizaciones de la difusión, y la simulación Monte Carlo solo interviene al final, para estimar $\sigma(S)$ de la solución obtenida.
-c{DCIIM} es, por tanto, un problema de cobertura con restricciones de solapamiento, como el de Güney, pero definido sobre la estructura del grafo y no sobre realizaciones de la difusión.
+\ac{DCIIM} es, por tanto, un problema de cobertura con restricciones de solapamiento, como el de Güney, pero definido sobre la estructura del grafo y no sobre realizaciones de la difusión.
 El capítulo~\ref{chap:formulacion_problema} presenta el modelo completo.
 
 Que el modelo no dependa de realizaciones de la difusión no significa que sea pequeño.
 La relación de cobertura entre patrones y transacciones crece con el número de nodos y con el de aristas de la red, y con ella el coste de construir el modelo y de resolverlo.
-Cuando un c{ILP} se vuelve demasiado grande para abordarlo de una vez, la optimización combinatoria ofrece una vía intermedia entre los métodos exactos y las heurísticas: las matheurísticas, que combinan metaheurísticas con técnicas de programación matemática.
+Cuando un \ac{ILP} se vuelve demasiado grande para abordarlo de una vez, la optimización combinatoria ofrece una vía intermedia entre los métodos exactos y las heurísticas: las matheurísticas, que combinan metaheurísticas con técnicas de programación matemática.
 
-Una de ellas es \ac{CMSA} \cite{blum2024cmsa}, cuya idea central es aplicar de forma iterada un solver c{ILP} a subinstancias reducidas del problema original.
+Una de ellas es \ac{CMSA} \cite{blum2024cmsa}, cuya idea central es aplicar de forma iterada un solver \ac{ILP} a subinstancias reducidas del problema original.
 En cada iteración, el método construye varias soluciones de forma probabilística, normalmente con una heurística voraz aleatorizada (\textit{construct}), y añade sus componentes a una subinstancia (\textit{merge}).
-A continuación resuelve el c{ILP} restringido a los componentes de esa subinstancia con un límite de tiempo (\textit{solve}) y, por último, elimina los componentes que llevan varias iteraciones sin formar parte de la solución del c{ILP} (\textit{adapt}).
+A continuación resuelve el \ac{ILP} restringido a los componentes de esa subinstancia con un límite de tiempo (\textit{solve}) y, por último, elimina los componentes que llevan varias iteraciones sin formar parte de la solución del \ac{ILP} (\textit{adapt}).
 De este modo, el solver nunca trabaja con el modelo completo, sino con una versión mucho más pequeña que contiene los componentes prometedores.
-La idea recuerda a la generación diferida de restricciones de Wu y Küçükyavuz, aunque allí el modelo se reduce añadiendo restricciones a demanda y en c{CMSA} se reduce limitando los componentes de la solución.
+La idea recuerda a la generación diferida de restricciones de Wu y Küçükyavuz, aunque allí el modelo se reduce añadiendo restricciones a demanda y en \ac{CMSA} se reduce limitando los componentes de la solución.
 
-Blum \cite{blum2024cmsa} aplica c{CMSA} a varios problemas definidos sobre grafos, entre ellos el \textit{Minimum Dominating Set} y el \ac{MPIDS}, este último planteado precisamente sobre redes sociales.
-En el c{MPIDS}, sobre grafos de hasta 100\,000 nodos y dos millones de aristas, CPLEX deja de ser competitivo a partir de 10\,000 nodos cuando resuelve el modelo completo y en los grafos más grandes solo devuelve la solución trivial, mientras que la variante adaptativa de c{CMSA} funciona en todo el rango.
-El libro muestra además que c{CMSA} funciona especialmente bien con formulaciones de tipo \textit{set covering}, una familia a la que pertenece el modelo de c{DCIIM}.
+Blum \cite{blum2024cmsa} aplica \ac{CMSA} a varios problemas definidos sobre grafos, entre ellos el \textit{Minimum Dominating Set} y el \ac{MPIDS}, este último planteado precisamente sobre redes sociales.
+En el \ac{MPIDS}, sobre grafos de hasta 100\,000 nodos y dos millones de aristas, CPLEX deja de ser competitivo a partir de 10\,000 nodos cuando resuelve el modelo completo y en los grafos más grandes solo devuelve la solución trivial, mientras que la variante adaptativa de \ac{CMSA} funciona en todo el rango.
+El libro muestra además que \ac{CMSA} funciona especialmente bien con formulaciones de tipo \textit{set covering}, una familia a la que pertenece el modelo de \ac{DCIIM}.
 
-c{DCIIM} y c{CMSA} comparten, por tanto, varios ingredientes: un modelo c{ILP} de cobertura definido sobre un grafo y un solver exacto como pieza central.
+\ac{DCIIM} y \ac{CMSA} comparten, por tanto, varios ingredientes: un modelo \ac{ILP} de cobertura definido sobre un grafo y un solver exacto como pieza central.
 La diferencia está en lo que se sabe de su comportamiento con instancias grandes.
-La escalabilidad de c{CMSA} se ha estudiado de forma sistemática, mientras que c{DCIIM} solo se ha evaluado en redes de tamaño reducido, y no se sabe hasta qué tamaño de red es viable ni qué parte del método concentra el coste.
+La escalabilidad de \ac{CMSA} se ha estudiado de forma sistemática, mientras que \ac{DCIIM} solo se ha evaluado en redes de tamaño reducido, y no se sabe hasta qué tamaño de red es viable ni qué parte del método concentra el coste.
 
 \section{Síntesis y posicionamiento} \label{sec:lit_sintesis}
 
