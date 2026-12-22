@@ -20,7 +20,7 @@ Guía para redactar la sección *Contexto y motivación* (`\ref{sec:contexto}`) 
 - Formulación clásica de [[kempe_kleinberg_tardos_2003]] (`kempe2003maximizing`) con el [[Independent Cascade Model]].
 - El problema es [[NP-Hard]].
 - El [[Greedy Hill-Climbing]] ofrece una garantía de (1 - 1/e) gracias a que σ(S) es una [[Submodular Function]], pero estimar σ(S) mediante [[Monte Carlo Simulation]] es muy costoso (`metropolis1949monte`, `kalos2008monte`).
-- Familias de enfoques según [[banerjee_2020_survey_influence_maximization 1]] (`banerjee2020survey`):
+- Familias de enfoques según [[banerjee_2020_survey_influence_maximization]] (`banerjee2020survey`):
 	- Greedy y optimizaciones: [[CELF]] (`leskovec2007cost`), [[CELF++]] (`goyal2011celf++`), *lazier than lazy greedy* (`mirzasoleiman2015lazier`).
 	- Heurísticas eficientes y algoritmos casi lineales: `chen2009efficient`, `tang2014influence`, `tang2015influence`.
 	- Implementaciones escalables y paralelas: `minutoli2019fast`, `wang2024fast`.
