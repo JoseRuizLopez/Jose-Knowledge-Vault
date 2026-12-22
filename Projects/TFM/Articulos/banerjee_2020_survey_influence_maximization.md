@@ -6,6 +6,8 @@ links: [[103 - TFM]]
 **Referencia completa:**
 Banerjee, S., Jenamani, M., Pratihar, D.K. (2020). *A survey on influence maximization in a social network*. Knowledge and Information Systems, 62, 3417–3455. https://doi.org/10.1007/s10115-020-01461-4
 
+Clave BibTeX en la memoria: `banerjee2020survey` (en [[bibliografia.bib]])
+
 Survey de referencia del área del [[Social Influence Maximization Problem]] (SIM Problem). Cubre de forma sistemática las variantes del problema, los resultados de complejidad computacional y una taxonomía completa de metodologías de solución. Es el paper de estado del arte más citado en el TFM, ya que Lozano et al. (2023) lo usan como benchmark de comparación.
 
 ---

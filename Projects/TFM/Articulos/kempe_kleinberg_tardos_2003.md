@@ -12,12 +12,14 @@ Kempe, D., Kleinberg, J., & Tardos, É. (2003). *Maximizing the spread of influe
 
 📄 PDF gratuito: https://www.cs.cornell.edu/home/kleinber/kdd03-inf.pdf
 
+Clave BibTeX en la memoria: `kempe2003maximizing` (en [[bibliografia.bib]])
+
 ---
 
 ## Contribuciones principales
 
 1. **Formulación rigurosa** del problema de *influence maximization* como problema de optimización combinatoria.
-2. **Demostración de NP-hardness**: no existe algoritmo eficiente que encuentre la solución exacta.
+2. **Demostración de NP-hardness**: no se conoce ningún algoritmo eficiente que encuentre la solución exacta (salvo que P = NP).
 3. **Garantía de aproximación del 63%** para el algoritmo *greedy hill-climbing*, válida para los modelos IC y LT.
 4. **Marco teórico basado en *submodularity*** que unifica ambos modelos de difusión.
 5. **Validación experimental** en redes de co-autoría de física (10.748 nodos, ~53.000 pares de nodos).
